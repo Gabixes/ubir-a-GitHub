@@ -469,6 +469,29 @@ footer { background:var(--black); color:var(--white); padding:64px 8% 24px; }
 }
 .wa-float:hover { transform:scale(1.1) rotate(-8deg); box-shadow:0 8px 32px rgba(37,211,102,0.5); }
 
+/* MAPAS */
+.maps-section { background:#0d0d0d; padding:80px 8%; }
+.maps-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:48px; }
+.map-card { background:#1a1a1a; border:1px solid rgba(255,255,255,0.07); overflow:hidden; transition:var(--transition); }
+.map-card:hover { border-color:rgba(232,197,71,0.3); box-shadow:0 12px 40px rgba(0,0,0,0.4); }
+.map-card iframe { width:100%; height:280px; border:none; display:block; filter:grayscale(20%); }
+.map-card-info { padding:20px 24px; }
+.map-card-title { font-size:14px; font-weight:800; color:var(--white); margin-bottom:6px; letter-spacing:0.5px; }
+.map-card-addr { font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:14px; line-height:1.5; }
+.map-card-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.map-btn {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:9px 16px; font-size:11px; font-weight:700;
+  letter-spacing:1px; text-transform:uppercase;
+  border:none; cursor:pointer; transition:var(--transition);
+  text-decoration:none;
+}
+.map-btn-primary { background:var(--accent); color:var(--black); }
+.map-btn-primary:hover { background:var(--white); }
+.map-btn-wa { background:#25d366; color:var(--white); }
+.map-btn-wa:hover { background:#1da851; }
+@media(max-width:768px){ .maps-grid { grid-template-columns:1fr; } }
+
 /* RESPONSIVE */
 @media(max-width:1100px){
   .store-inner { grid-template-columns:1fr 1fr; }
@@ -532,6 +555,7 @@ footer { background:var(--black); color:var(--white); padding:64px 8% 24px; }
     <a href="#tienda">Tienda</a>
     <a href="#categorias">Categorías</a>
     <a href="#local">Nuestro Local</a>
+    <a href="#mapa">Ubicación</a>
     <a href="#nosotros">Nosotros</a>
     <a href="#contacto">Contacto</a>
   </nav>
@@ -552,6 +576,7 @@ footer { background:var(--black); color:var(--white); padding:64px 8% 24px; }
   <a href="#tienda" onclick="closeMobileMenu()">Tienda</a>
   <a href="#categorias" onclick="closeMobileMenu()">Categorías</a>
   <a href="#local" onclick="closeMobileMenu()">Nuestro Local</a>
+  <a href="#mapa" onclick="closeMobileMenu()">Ubicación</a>
   <a href="#nosotros" onclick="closeMobileMenu()">Nosotros</a>
   <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
 </div>
@@ -621,7 +646,7 @@ footer { background:var(--black); color:var(--white); padding:64px 8% 24px; }
       <p class="section-label">Nuevos Ingresos · Temporada 2026</p>
       <h2 class="section-title">Nuestra Colección</h2>
     </div>
-    <a href="https://www.instagram.com/calzados.roca" target="_blank" class="section-link">Ver más en Instagram <i class="fas fa-arrow-right"></i></a>
+    <a href="https://www.instagram.com/calzados.roca" target="_blank" rel="noopener noreferrer" class="section-link">Ver más en Instagram <i class="fas fa-arrow-right"></i></a>
   </div>
   <div class="filter-tabs" id="filterTabs">
     <button class="filter-tab active" data-filter="todos">Todos</button>
@@ -714,7 +739,7 @@ footer { background:var(--black); color:var(--white); padding:64px 8% 24px; }
         <div class="sic-line"><i class="fas fa-store"></i> Local principal — Microcentro</div>
         <div class="sic-line">
           <i class="fab fa-whatsapp"></i>
-          <a href="https://wa.me/543765110013" target="_blank">+54 376 511-0013</a>
+          <a href="https://wa.me/543765110013?text=Hola!+Consulta+desde+el+sitio+web" target="_blank" rel="noopener noreferrer">+54 376 511-0013</a>
         </div>
       </div>
 
@@ -726,7 +751,7 @@ footer { background:var(--black); color:var(--white); padding:64px 8% 24px; }
         <div class="sic-line"><i class="fas fa-store"></i> Esquina emblemática del centro</div>
         <div class="sic-line">
           <i class="fab fa-whatsapp"></i>
-          <a href="https://wa.me/543765110013" target="_blank">+54 376 511-0013</a>
+          <a href="https://wa.me/543765110013?text=Hola!+Consulta+desde+el+sitio+web" target="_blank" rel="noopener noreferrer">+54 376 511-0013</a>
         </div>
       </div>
 
@@ -788,19 +813,19 @@ footer { background:var(--black); color:var(--white); padding:64px 8% 24px; }
 
       <div class="store-social-card">
         <div class="sic-title"><i class="fas fa-share-alt" style="margin-right:8px"></i>Redes Sociales</div>
-        <a href="https://www.instagram.com/calzados.roca" target="_blank" class="social-row">
+        <a href="https://www.instagram.com/calzados.roca" target="_blank" rel="noopener noreferrer" class="social-row">
           <i class="fab fa-instagram"></i>
           <div><div class="social-handle">@calzados.roca</div><div style="font-size:11px;opacity:0.5">Instagram Principal</div></div>
         </a>
-        <a href="https://www.instagram.com/rocacalzadosposadas" target="_blank" class="social-row">
+        <a href="https://www.instagram.com/rocacalzadosposadas" target="_blank" rel="noopener noreferrer" class="social-row">
           <i class="fab fa-instagram"></i>
           <div><div class="social-handle">@rocacalzadosposadas</div><div style="font-size:11px;opacity:0.5">Instagram Alternativo</div></div>
         </a>
-        <a href="https://www.facebook.com/calzados.roca.posadas" target="_blank" class="social-row">
+        <a href="https://www.facebook.com/calzados.roca.posadas" target="_blank" rel="noopener noreferrer" class="social-row">
           <i class="fab fa-facebook-f"></i>
           <div><div class="social-handle">calzados.roca.posadas</div><div style="font-size:11px;opacity:0.5">Facebook · +2200 likes</div></div>
         </a>
-        <a href="https://wa.me/543765110013" target="_blank" class="social-row">
+        <a href="https://wa.me/543765110013?text=Hola+ROCA+Calzados!+Los+contacto+desde+el+sitio+web" target="_blank" rel="noopener noreferrer" class="social-row">
           <i class="fab fa-whatsapp"></i>
           <div><div class="social-handle">+54 376 511-0013</div><div style="font-size:11px;opacity:0.5">WhatsApp Directo</div></div>
         </a>
@@ -834,7 +859,7 @@ footer { background:var(--black); color:var(--white); padding:64px 8% 24px; }
         <div class="feature-text"><strong>Ofertas Temporada</strong>Verano, invierno, escolares, Día de la Madre y más.</div>
       </div>
     </div>
-    <a href="https://wa.me/543765110013" target="_blank">
+    <a href="https://wa.me/543765110013?text=Hola+ROCA+Calzados!+Quiero+más+información" target="_blank" rel="noopener noreferrer">
       <button class="btn-primary" style="background:var(--accent);border-color:var(--accent);color:var(--black)">
         <i class="fab fa-whatsapp" style="margin-right:8px"></i>Escribinos por WhatsApp
       </button>
@@ -905,10 +930,10 @@ footer { background:var(--black); color:var(--white); padding:64px 8% 24px; }
       </div>
       <p>Zapatería tradicional en el microcentro de Posadas, Misiones. Calzado para toda la familia con crédito accesible y calidad garantizada.</p>
       <div class="footer-socials">
-        <a href="https://www.instagram.com/calzados.roca" target="_blank" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.facebook.com/calzados.roca.posadas" target="_blank" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://wa.me/543765110013" target="_blank" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-        <a href="https://www.instagram.com/rocacalzadosposadas" target="_blank" class="social-btn" title="Instagram Alt"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.instagram.com/calzados.roca" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/calzados.roca.posadas" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/543765110013?text=Hola+ROCA+Calzados!" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/rocacalzadosposadas" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram Alt"><i class="fab fa-instagram"></i></a>
       </div>
     </div>
     <div class="footer-col">
@@ -935,7 +960,7 @@ footer { background:var(--black); color:var(--white); padding:64px 8% 24px; }
     <div class="footer-col">
       <h4>Contacto</h4>
       <ul>
-        <li><a href="https://wa.me/543765110013" target="_blank"><i class="fab fa-whatsapp" style="margin-right:8px;color:var(--accent)"></i>376 511-0013</a></li>
+        <li><a href="https://wa.me/543765110013?text=Hola+ROCA+Calzados!" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" style="margin-right:8px;color:var(--accent)"></i>376 511-0013</a></li>
         <li><a href="https://maps.google.com/?q=Bolívar+1931+Posadas" target="_blank"><i class="fas fa-map-marker-alt" style="margin-right:8px;color:var(--accent)"></i>Bolívar 1931, Posadas</a></li>
         <li><a href="https://maps.google.com/?q=Córdoba+2032+Posadas" target="_blank"><i class="fas fa-map-marker-alt" style="margin-right:8px;color:var(--accent)"></i>Córdoba 2032, Posadas</a></li>
         <li><a href="#"><i class="fas fa-clock" style="margin-right:8px;color:var(--accent)"></i>Lun–Vie 8:30–20:00</a></li>
@@ -978,8 +1003,63 @@ footer { background:var(--black); color:var(--white); padding:64px 8% 24px; }
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
+<!-- MAPAS -->
+<section class="maps-section" id="mapa">
+  <div class="section-header" style="margin-bottom:0">
+    <div>
+      <p class="section-label" style="color:var(--accent)">Dónde Encontrarnos</p>
+      <h2 class="section-title" style="color:var(--white)">Nuestras Sucursales</h2>
+    </div>
+  </div>
+  <div class="maps-grid">
+
+    <!-- BOLIVAR 1931 -->
+    <div class="map-card">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.4!2d-55.8966!3d-27.3669!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9457bd8e9c9a9a9b%3A0x0!2sBolivar%201931%2C%20Posadas%2C%20Misiones!5e0!3m2!1ses!2sar!4v1700000000000"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="ROCA Calzados – Bolívar 1931, Posadas">
+      </iframe>
+      <div class="map-card-info">
+        <div class="map-card-title"><i class="fas fa-map-marker-alt" style="color:var(--accent);margin-right:8px"></i>Sucursal Bolívar</div>
+        <div class="map-card-addr">Bolívar 1931 · Posadas, Misiones CP 3300<br>Microcentro — Local Principal</div>
+        <div class="map-card-actions">
+          <a href="https://maps.google.com/?q=Bolivar+1931+Posadas+Misiones+Argentina" target="_blank" class="map-btn map-btn-primary">
+            <i class="fas fa-directions"></i> Cómo llegar
+          </a>
+          <a href="https://wa.me/543765110013?text=Hola!+Quiero+información+del+local+de+Bolívar+1931" target="_blank" class="map-btn map-btn-wa">
+            <i class="fab fa-whatsapp"></i> Escribinos
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CORDOBA 2032 -->
+    <div class="map-card">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.3!2d-55.8941!3d-27.3671!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9457bd8e9c9a9a9c%3A0x0!2sCórdoba+2032%2C+Posadas%2C+Misiones!5e0!3m2!1ses!2sar!4v1700000000001"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="ROCA Calzados – Córdoba 2032, Posadas">
+      </iframe>
+      <div class="map-card-info">
+        <div class="map-card-title"><i class="fas fa-map-marker-alt" style="color:var(--accent);margin-right:8px"></i>Sucursal Córdoba</div>
+        <div class="map-card-addr">Córdoba 2032 (casi San Lorenzo) · Posadas, Misiones<br>Esquina emblemática del microcentro</div>
+        <div class="map-card-actions">
+          <a href="https://maps.google.com/?q=Cordoba+2032+San+Lorenzo+Posadas+Misiones+Argentina" target="_blank" class="map-btn map-btn-primary">
+            <i class="fas fa-directions"></i> Cómo llegar
+          </a>
+          <a href="https://wa.me/543765110013?text=Hola!+Quiero+información+del+local+de+Córdoba+2032" target="_blank" class="map-btn map-btn-wa">
+            <i class="fab fa-whatsapp"></i> Escribinos
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- WHATSAPP FLOAT -->
-<a href="https://wa.me/543765110013" target="_blank" class="wa-float" title="Consultanos por WhatsApp">
+<a href="https://wa.me/543765110013?text=Hola+ROCA+Calzados!+Quiero+consultar+sobre+sus+productos" target="_blank" class="wa-float" title="Consultanos por WhatsApp">
   <i class="fab fa-whatsapp"></i>
 </a>
 
@@ -1113,11 +1193,12 @@ function checkoutWA(){
   if(!cart.length) return;
   const items = cart.map(i=>\`• \${i.name} x\${i.qty} = \${fmt(i.price*i.qty)}\`).join('%0A');
   const total = cart.reduce((a,b)=>a+b.price*b.qty,0);
-  const msg = \`Hola! Quiero consultar por estos productos:%0A\${items}%0A%0ATotal: \${fmt(total)}%0A%0AConsulto por disponibilidad de talles y formas de pago.\`;
-  window.open(\`https://wa.me/543765110013?text=\${msg}\`,'_blank');
+  const msgText = 'Hola ROCA Calzados! Quiero consultar por estos productos:\n' + cart.map(i => '• ' + i.name + ' x' + i.qty + ' = ' + fmt(i.price*i.qty)).join('\n') + '\n\nTotal estimado: ' + fmt(cart.reduce((a,b)=>a+b.price*b.qty,0)) + '\n\nConsulto por disponibilidad de talles y formas de pago. ¡Gracias!';
+  window.open('https://wa.me/543765110013?text=' + encodeURIComponent(msgText), '_blank');
 }
 function consultaWA(nombre){
-  window.open(\`https://wa.me/543765110013?text=Hola! Me interesa el producto: \${encodeURIComponent(nombre)}. ¿Tienen disponibilidad?\`,'_blank');
+  const msg = encodeURIComponent('Hola ROCA Calzados! Me interesa el producto: ' + nombre + '. ¿Tienen disponibilidad y precio actualizado?');
+  window.open('https://wa.me/543765110013?text=' + msg, '_blank');
 }
 function likeProduct(){ showToast('¡Agregado a favoritos ❤️'); }
 
