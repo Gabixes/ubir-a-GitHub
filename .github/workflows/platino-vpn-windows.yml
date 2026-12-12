@@ -1,0 +1,30 @@
+name: Platino VPN - instalador Windows
+
+on:
+  push:
+    paths: ["platino-vpn/app/**", ".github/workflows/platino-vpn-windows.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: platino-vpn/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: platino-vpn/app/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: platino-vpn/app/src-tauri
+      - run: npm ci
+      - run: npx tauri build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PlatinoVPN-instalador
+          path: platino-vpn/app/src-tauri/target/release/bundle/nsis/*.exe
